@@ -6,9 +6,9 @@ import { getAuthenticatedAppForUser } from "@/src/lib/firebase/serverApp";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "FriendlyEats",
+  title: "NBA Teams Explorer",
   description:
-    "FriendlyEats is a restaurant review website built with Next.js and Firebase.",
+    "NBA Teams Explorer is a dashboard to rate and review your favorite professional basketball teams.",
 };
 
 export default async function RootLayout({ children }) {

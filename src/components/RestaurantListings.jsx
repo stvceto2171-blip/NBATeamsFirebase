@@ -1,27 +1,27 @@
 "use client";
 
-// This components handles the restaurant listings page
-// It receives data from src/app/page.jsx, such as the initial restaurants and search params from the URL
+// This components handles the team listings page
+// It receives data from src/app/page.jsx, such as the initial teams and search params from the URL
 
 import Link from "next/link";
 import { React, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import renderStars from "@/src/components/Stars.jsx";
-import { getRestaurantsSnapshot } from "@/src/lib/firebase/firestore.js";
+import { getTeamsSnapshot } from "@/src/lib/firebase/firestore.js";
 import Filters from "@/src/components/Filters.jsx";
 
-const RestaurantItem = ({ restaurant }) => (
-  <li key={restaurant.id}>
-    <Link href={`/restaurant/${restaurant.id}`}>
-      <ActiveResturant restaurant={restaurant} />
+const TeamItem = ({ team }) => (
+  <li key={team.id}>
+    <Link href={`/team/${team.id}`}>
+      <ActiveTeam team={team} />
     </Link>
   </li>
 );
 
-const ActiveResturant = ({ restaurant }) => (
+const ActiveTeam = ({ team }) => (
   <div>
-    <ImageCover photo={restaurant.photo} name={restaurant.name} />
-    <ResturantDetails restaurant={restaurant} />
+    <ImageCover photo={team.photo} name={team.name} />
+    <TeamTitleDetails team={team} />
   </div>
 );
 
@@ -31,32 +31,32 @@ const ImageCover = ({ photo, name }) => (
   </div>
 );
 
-const ResturantDetails = ({ restaurant }) => (
+const TeamTitleDetails = ({ team }) => (
   <div className="restaurant__details">
-    <h2>{restaurant.name}</h2>
-    <RestaurantRating restaurant={restaurant} />
-    <RestaurantMetadata restaurant={restaurant} />
+    <h2>{team.name}</h2>
+    <TeamRating team={team} />
+    <TeamMetadata team={team} />
   </div>
 );
 
-const RestaurantRating = ({ restaurant }) => (
+const TeamRating = ({ team }) => (
   <div className="restaurant__rating">
-    <ul>{renderStars(restaurant.avgRating)}</ul>
-    <span>({restaurant.numRatings})</span>
+    <ul>{renderStars(team.avgRating)}</ul>
+    <span>({team.numRatings})</span>
   </div>
 );
 
-const RestaurantMetadata = ({ restaurant }) => (
+const TeamMetadata = ({ team }) => (
   <div className="restaurant__meta">
     <p>
-      {restaurant.category} | {restaurant.city}
+      {team.category} | {team.city}
     </p>
-    <p>{"$".repeat(restaurant.price)}</p>
+    <p>{"$".repeat(team.price)}</p>
   </div>
 );
 
-export default function RestaurantListings({
-  initialRestaurants,
+export default function TeamListings({
+  initialTeams,
   searchParams,
 }) {
   const router = useRouter();
@@ -69,7 +69,7 @@ export default function RestaurantListings({
     sort: searchParams.sort || "",
   };
 
-  const [restaurants, setRestaurants] = useState(initialRestaurants);
+  const [teams, setTeams] = useState(initialTeams);
   const [filters, setFilters] = useState(initialFilters);
 
   useEffect(() => {
@@ -77,8 +77,8 @@ export default function RestaurantListings({
   }, [router, filters]);
 
   useEffect(() => {
-    return getRestaurantsSnapshot((data) => {
-      setRestaurants(data);
+    return getTeamsSnapshot((data) => {
+      setTeams(data);
     }, filters);
   }, [filters]);
 
@@ -86,8 +86,8 @@ export default function RestaurantListings({
     <article>
       <Filters filters={filters} setFilters={setFilters} />
       <ul className="restaurants">
-        {restaurants.map((restaurant) => (
-          <RestaurantItem key={restaurant.id} restaurant={restaurant} />
+        {teams.map((team) => (
+          <TeamItem key={team.id} team={team} />
         ))}
       </ul>
     </article>

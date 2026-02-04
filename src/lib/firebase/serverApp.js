@@ -9,10 +9,11 @@ import { cookies } from "next/headers";
 // Import Firebase SDK initialization functions
 // - `initializeApp`: creates a standard Firebase app instance
 // - `initializeServerApp`: creates a Firebase app that can use client credentials on the server
-import { initializeServerApp, initializeApp } from "firebase/app";
+import { initializeServerApp, initializeApp, getApps } from "firebase/app";
 
 // Import method to get the Firebase Authentication service for a given app
 import { getAuth } from "firebase/auth";
+import { firebaseConfig } from "./config";
 
 /**
  * Retrieves an authenticated Firebase App instance that can safely be used on the server.
@@ -40,11 +41,12 @@ export async function getAuthenticatedAppForUser() {
    */
   const firebaseServerApp = initializeServerApp(
     // The base Firebase App instance — no config needed if already initialized elsewhere
-    initializeApp(),
+    getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0],
     {
       authIdToken, // Attach the user's authentication token
     }
   );
+
 
   // Get the Firebase Auth service tied to this server app instance
   const auth = getAuth(firebaseServerApp);
