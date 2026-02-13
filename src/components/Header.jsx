@@ -81,6 +81,23 @@ export default function Header({ initialUser }) {
         NBA Teams Explorer
       </Link>
 
+      <nav className="nav-links">
+        <a
+          href="https://www.mavs.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Dallas Mavericks
+        </a>
+        <a
+          href="https://www.nba.com/knicks/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          New York Knicks
+        </a>
+      </nav>
+
       {/* Conditional rendering: show user profile if logged in, or sign-in button otherwise */}
       {user ? (
         <>
